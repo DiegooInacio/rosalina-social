@@ -19,5 +19,6 @@ FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=backend /build/backend/target/*.jar ./app.jar
 ENV SPRING_PROFILES_ACTIVE=heroku
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=60.0"
+# Reserva espaço para a JVM e a memória nativa no dyno Basic de 512 MB.
+ENV JAVA_TOOL_OPTIONS="-Xms64m -Xmx256m -Xss512k -XX:ActiveProcessorCount=2 -XX:CICompilerCount=2"
 CMD ["java", "-jar", "/app/app.jar"]

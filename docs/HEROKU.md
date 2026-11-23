@@ -99,8 +99,10 @@ local. No perfil de produção, as três variáveis são obrigatórias.
 
 `SPRING_PROFILES_ACTIVE=heroku` já está definido na imagem. `PORT` vem da
 plataforma e `DATABASE_URL` vem do banco; não é preciso cadastrá-los manualmente.
-`JAVA_TOOL_OPTIONS` também está definido na imagem para limitar o heap da JVM a
-60% da memória disponível.
+`JAVA_TOOL_OPTIONS` já está definido na imagem para o dyno Basic de 512 MB.
+O heap começa em 64 MiB e pode chegar a 256 MiB. A JVM usa pilhas de 512 KiB
+por thread, dimensiona seus pools considerando dois processadores e usa duas
+threads de compilação JIT.
 
 O administrador inicial só é criado quando a tabela de usuários está vazia.
 Alterar as variáveis de bootstrap depois disso **não altera a senha de um usuário
@@ -144,6 +146,11 @@ heroku ps --app SEU-APP
 heroku pg:info --app SEU-APP
 heroku logs --tail --app SEU-APP
 ```
+
+Se os logs mostrarem `R14 (Memory quota exceeded)`, confira o gráfico de
+memória na aba **Metrics** do Heroku. Depois de publicar uma alteração de
+memória, confirme que o pico fica abaixo da cota com o tráfego habitual e
+que os alertas R14 param de aparecer no novo dyno.
 
 Se a aplicação não iniciar, confira as três variáveis obrigatórias e se o banco
 foi provisionado. A aplicação deve ouvir em `PORT`; essa configuração já está no
