@@ -1,10 +1,10 @@
 package br.org.rosalina.social.draft;
 
 import br.org.rosalina.social.common.ApiException;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.DatabindException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 import jakarta.validation.Validator;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -25,13 +25,13 @@ public class DraftSubmissionValidator {
     final T request;
     try {
       request = json.treeToValue(submission, type);
-    } catch (JsonProcessingException error) {
+    } catch (JacksonException error) {
       StringBuilder field = new StringBuilder();
-      if (error instanceof JsonMappingException mapping) {
+      if (error instanceof DatabindException mapping) {
         for (var reference : mapping.getPath()) {
-          if (reference.getFieldName() != null) {
+          if (reference.getPropertyName() != null) {
             if (!field.isEmpty()) field.append('.');
-            field.append(reference.getFieldName());
+            field.append(reference.getPropertyName());
           } else if (reference.getIndex() >= 0) field.append('[').append(reference.getIndex()).append(']');
         }
       }

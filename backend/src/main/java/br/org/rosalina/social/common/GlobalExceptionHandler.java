@@ -8,11 +8,11 @@ import jakarta.servlet.http.HttpServletRequest; import org.springframework.http.
  ResponseEntity<ErrorResponse> unreadable(org.springframework.http.converter.HttpMessageNotReadableException e,HttpServletRequest r){
    Map<String,String> fields=new LinkedHashMap<>();
    Throwable cause=e.getCause();
-   while(cause!=null&&!(cause instanceof com.fasterxml.jackson.databind.JsonMappingException))cause=cause.getCause();
-   if(cause instanceof com.fasterxml.jackson.databind.JsonMappingException mapping){
+   while(cause!=null&&!(cause instanceof tools.jackson.databind.DatabindException))cause=cause.getCause();
+   if(cause instanceof tools.jackson.databind.DatabindException mapping){
      StringBuilder path=new StringBuilder();
      for(var reference:mapping.getPath()){
-       if(reference.getFieldName()!=null){if(!path.isEmpty())path.append('.');path.append(reference.getFieldName());}
+       if(reference.getPropertyName()!=null){if(!path.isEmpty())path.append('.');path.append(reference.getPropertyName());}
        else if(reference.getIndex()>=0)path.append('[').append(reference.getIndex()).append(']');
      }
      if(!path.isEmpty())fields.put(path.toString(),"Valor ou formato inválido.");

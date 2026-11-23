@@ -1,15 +1,15 @@
 package br.org.rosalina.social;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -17,7 +17,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest @AutoConfigureMockMvc @Testcontainers
 class RecordListingsIntegrationTest {
-  @Container static final PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16-alpine");
+  @Container static final PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16-alpine");
   @DynamicPropertySource static void db(DynamicPropertyRegistry registry) {
     registry.add("spring.datasource.url", postgres::getJdbcUrl);
     registry.add("spring.datasource.username", postgres::getUsername);
@@ -60,7 +60,7 @@ class RecordListingsIntegrationTest {
     mvc.perform(get("/api/v1/students").header("Authorization", auth).param("page", "1").param("size", "1"))
         .andExpect(status().isOk()).andExpect(jsonPath("$.totalPages").value(2)).andExpect(jsonPath("$.content[0].name").value("Bia Consulta"));
     mvc.perform(post("/api/v1/population-surveys").header("Authorization", auth).contentType(MediaType.APPLICATION_JSON)
-        .content(PopulationChoicesFixture.fill((com.fasterxml.jackson.databind.node.ObjectNode) json.readTree("{\"responsible\":{\"name\":\"Maria Consulta\",\"cpf\":\"11144477735\"}}"), jdbc).toString()))
+        .content(PopulationChoicesFixture.fill((tools.jackson.databind.node.ObjectNode) json.readTree("{\"responsible\":{\"name\":\"Maria Consulta\",\"cpf\":\"11144477735\"}}"), jdbc).toString()))
         .andExpect(status().isCreated());
     mvc.perform(get("/api/v1/population-surveys").header("Authorization", auth))
         .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(1));

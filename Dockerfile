@@ -1,5 +1,6 @@
 FROM node:24-bookworm-slim AS frontend
 WORKDIR /build/frontend
+RUN npm install --global npm@12.2.3
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./

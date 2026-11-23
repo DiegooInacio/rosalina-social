@@ -1,18 +1,18 @@
 package br.org.rosalina.social;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import java.util.UUID;
@@ -23,7 +23,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest @AutoConfigureMockMvc @Testcontainers
 class FormsApiIntegrationTest {
-  @Container static final PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16-alpine");
+  @Container static final PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16-alpine");
   @DynamicPropertySource static void db(DynamicPropertyRegistry r) {
     r.add("spring.datasource.url", postgres::getJdbcUrl); r.add("spring.datasource.username", postgres::getUsername); r.add("spring.datasource.password", postgres::getPassword);
   }
@@ -370,7 +370,7 @@ class FormsApiIntegrationTest {
     }
     UUID unknown = jdbc.queryForObject("select id from catalog_item where category='GENERO' and name='Não informado'", UUID.class);
     var body = minimal();
-    ((com.fasterxml.jackson.databind.node.ObjectNode) body.get("responsible")).put("genderIdentityId", unknown.toString());
+    ((tools.jackson.databind.node.ObjectNode) body.get("responsible")).put("genderIdentityId", unknown.toString());
     var created = create(body, token);
     assertEquals(unknown.toString(), created.at("/responsible/genderIdentityId").asText());
     var missing = minimal(); ((ObjectNode) missing.get("responsible")).remove("genderIdentityId");

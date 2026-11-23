@@ -7,7 +7,10 @@ spring:
   jpa:
     open-in-view: false
     hibernate.ddl-auto: validate
+    properties:
+      hibernate.type.json_format_mapper: jackson3
   flyway.enabled: true
+  jackson.use-jackson2-defaults: true
   jackson.default-property-inclusion: non_null
   jackson.deserialization.accept-float-as-int: false
 server:

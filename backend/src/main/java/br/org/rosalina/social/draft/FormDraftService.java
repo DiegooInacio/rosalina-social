@@ -8,7 +8,7 @@ import br.org.rosalina.social.population.PopulationSurveyService;
 import br.org.rosalina.social.student.StudentController;
 import br.org.rosalina.social.student.StudentService;
 import br.org.rosalina.social.user.AppUserRepository;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.node.ObjectNode;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.Set;

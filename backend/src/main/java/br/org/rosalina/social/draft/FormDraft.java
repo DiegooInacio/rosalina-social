@@ -1,6 +1,6 @@
 package br.org.rosalina.social.draft;
 
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.node.ObjectNode;
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;

@@ -1,7 +1,7 @@
 package br.org.rosalina.social.audit;
 import br.org.rosalina.social.user.AppUserRepository;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.security.core.Authentication;
@@ -25,7 +25,7 @@ public class AuditService {
     AuditEvent event = new AuditEvent();
     event.setAction(action); event.setEntityType(entity); event.setEntityId(id);
     try { event.setMetadata(json.writeValueAsString(metadata)); }
-    catch (JsonProcessingException error) { throw new IllegalStateException("Não foi possível registrar a auditoria."); }
+    catch (JacksonException error) { throw new IllegalStateException("Não foi possível registrar a auditoria."); }
     Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
     if (authentication != null && authentication.isAuthenticated())
       users.findByEmailIgnoreCase(authentication.getName()).ifPresent(event::setActor);
