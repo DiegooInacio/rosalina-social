@@ -18,7 +18,7 @@ import org.springframework.web.cors.*;
 
 @Configuration
 public class SecurityConfig {
-  private static final String[] FRONTEND = {"/", "/index.html", "/assets/**", "/favicon.ico", "/vite.svg", "/login", "/app", "/app/**"};
+  private static final String[] FRONTEND = {"/", "/index.html", "/assets/**", "/favicon.ico", "/favicon.svg", "/vite.svg", "/login", "/app", "/app/**"};
 
   @Bean PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
 
