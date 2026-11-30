@@ -49,7 +49,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           defaultValue={value === undefined ? defaultValue ?? '' : undefined}
           aria-invalid={Boolean(error)}
           aria-describedby={[props['aria-describedby'], errorId].filter(Boolean).join(' ') || undefined}
-          className={`min-h-11 min-w-0 w-full appearance-none rounded-lg border bg-surface py-2 pl-3 pr-11 text-foreground disabled:bg-subtle disabled:text-muted ${
+          className={`min-h-11 min-w-0 w-full appearance-none rounded-lg border bg-surface py-2 pl-3 pr-12 text-foreground disabled:bg-subtle disabled:text-muted ${
             error ? 'border-danger' : 'border-control'
           } ${className}`}
         >
@@ -60,12 +60,12 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
             </option>
           ))}
         </select>
-        <span aria-hidden="true" className={`pointer-events-none absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted ${!isRequired ? "group-has-[option:checked:not([value=''])]/select:hidden" : ''}`}>
+        <span aria-hidden="true" className={`pointer-events-none absolute inset-y-0 right-0 flex w-12 items-center justify-center text-muted ${!isRequired ? "group-has-[option:checked:not([value=''])]/select:hidden" : ''}`}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
         </span>
         {!isRequired && <button type="button" disabled={disabled} onClick={clearSelection}
           aria-label={`Limpar seleção de ${label}`} title="Limpar seleção"
-          className="absolute inset-y-0 right-0 hidden w-11 items-center justify-center rounded-r-lg text-muted hover:text-foreground focus-visible:outline-offset-[-3px] disabled:text-muted group-has-[option:checked:not([value=''])]/select:inline-flex">
+          className="absolute inset-y-0 right-0 hidden w-12 items-center justify-center rounded-r-lg text-muted hover:text-foreground focus-visible:outline-offset-[-3px] disabled:text-muted group-has-[option:checked:not([value=''])]/select:inline-flex">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>}
       </div>
